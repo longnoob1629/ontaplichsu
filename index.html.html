@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối HKI Lịch Sử 11 — 70 Câu</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --err: #dc2626;
+      --err-bg: #fee2e2;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    h1 {
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--primary);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    button:hover { background: #f1f5f9; }
+    button.active, button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.active:hover, button.primary:hover {
+      background: var(--primary-hover);
+    }
+    main {
+      max-width: 860px;
+      margin: 18px auto 60px;
+      padding: 0 14px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+    .stats strong { color: var(--primary); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .q-title {
+      font-weight: 700;
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+    .passage {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 8px 0 14px;
+      font-size: 0.93rem;
+      color: #334155;
+      white-space: pre-line;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 0.95rem;
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: #14532d;
+    }
+    .opt-btn.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+      color: #7f1d1d;
+    }
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .tf-row.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+    .tf-row.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+    }
+    .tf-text {
+      flex: 1 1 320px;
+      font-size: 0.94rem;
+    }
+    .tf-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .tf-btn {
+      min-width: 68px;
+      padding: 6px 12px;
+      font-weight: 600;
+    }
+    .tf-btn.picked-true {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    .tf-btn.picked-false {
+      background: #475569;
+      color: #fff;
+      border-color: #475569;
+    }
+    .note {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .note.ok { color: var(--ok); font-weight: 600; }
+    .note.err { color: var(--err); font-weight: 600; }
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    .badge.tf { background: #dbeafe; color: #1e40af; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Ôn Tập Cuối HKI Lịch Sử 11</h1>
+      <div class="tabs">
+        <button id="tab-all" class="active" onclick="setMode('all')">Tất cả (70)</button>
+        <button id="tab-mcq" onclick="setMode('mcq')">Trắc nghiệm</button>
+        <button id="tab-tf" onclick="setMode('tf')">Đúng / Sai</button>
+        <button id="tab-wrong" onclick="setMode('wrong')">Câu sai</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="stats">
+      <div>Điểm hiện tại: <strong id="score-text">0</strong> | Đã trả lời: <strong id="done-text">0</strong> / <span id="total-text">70</span></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <select id="limit-select" onchange="setLimit(this.value)" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:#fff; font-size:0.9rem;">
+          <option value="all">Tất cả (70)</option>
+          <option value="10">Random 10 câu</option>
+          <option value="20">Random 20 câu</option>
+          <option value="30">Random 30 câu</option>
+          <option value="40">Random 40 câu</option>
+        </select>
+        <button class="primary" onclick="shuffleCurrent()">Random lại</button>
+        <button onclick="resetAll()">Làm lại từ đầu</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </main>
+
+  <script>
+    const mcqData = [
+      { id: 1, q: "Nhiệm vụ dân chủ của các cuộc cách mạng tư sản là gì?", opts: ["Xoá bỏ tình trạng phong kiến cát cứ.", "Hình thành thị trường dân tộc thống nhất.", "Đánh đuổi thực dân, giải phóng dân tộc.", "Xoá bỏ chế độ phong kiến chuyên chế, xác lập dân chủ tư sản"], ans: 3 },
+      { id: 2, q: "Đâu không phải là mục tiêu của các cuộc cách mạng tư sản?", opts: ["Tạo điều kiện cho sự phát triển của nền kinh tế tư bản chủ nghĩa.", "Thiết lập nền thống trị của giai cấp tư sản.", "Lật đổ chế độ phong kiến, thực dân cùng tàn tích của nó.", "Mở ra thời đại mới: thời đại thắng lợi của chủ nghĩa xã hội."], ans: 3 },
+      { id: 3, q: "Đâu là rào cản lớn nhất khiến giai cấp tư sản tiến hành cách mạng để lật đổ chế độ cũ?", opts: ["Sự lạc hậu của nền kinh tế tự cung tự cấp.", "Nhu cầu mở rộng thuộc địa ở châu Á, châu Phi.", "Chính sách kìm hãm của nhà nước phong kiến hoặc thực dân.", "Sự phát triển quá nhanh của phong trào công nhân."], ans: 2 },
+      { id: 4, q: "Vì sao nông dân đóng vai trò là động lực quan trọng trong các cuộc cách mạng tư sản?", opts: ["Vì họ muốn thiết lập nền chuyên chính vô sản.", "Vì họ có mâu thuẫn sâu sắc với chế độ phong kiến về vấn đề ruộng đất và tô thuế.", "Vì họ nắm giữ tiềm lực tài chính lớn nhất trong xã hội.", "Vì họ có tiềm lực tài chính và hệ tư tưởng tiên tiến soi đường"], ans: 1 },
+      { id: 5, q: "Sự kiện lịch sử nào sau đây được coi là một bước tiến lớn trong sự phát triển của lịch sử nhân loại?", opts: ["Thắng lợi của các cuộc cách mạng tư sản thời cận đại.", "Bản tuyên ngôn Độc lập (Mỹ).", "Hợp chúng quốc Mỹ (USA) được thành lập.", "Bản tuyên ngôn Nhân Quyền và dân quyền (Pháp)."], ans: 0 },
+      { id: 6, q: "Ph. Ăng-ghen nhận xét về các nhà Triết học Ánh sáng: “Họ không chịu khuất phục trước bất kì một thứ uy quyền nào bên ngoài”. Uy quyền bên ngoài được nhắc đến ở đây là gì?", opts: ["Quyền lực tuyệt đối của Giáo hội bảo thủ và nền quân chủ chuyên chế.", "Lực lượng quân đội đánh thuê của nước ngoài.", "Sức ép từ phong trào đấu tranh của giai cấp vô sản.", "Ách đô hộ của thực dân châu Âu."], ans: 0 },
+      { id: 7, q: "Vì sao Cách mạng tư sản Pháp cuối thế kỉ XVIII được đánh giá là cuộc đại cách mạng?", opts: ["Vì đã lật đổ chế độ phong kiến, thiết lập nền cộng hoà và giải quyết ruộng đất cho nông dân.", "Vì đã hoàn thành trọn vẹn hai nhiệm vụ dân tộc và dân chủ, xoá bỏ hoàn toàn bóc lột.", "Vì do giai cấp công nhân lãnh đạo và đưa nhân dân lao động lên làm chủ nhà nước.", "Vì đây là cuộc cách mạng đầu tiên trên thế giới mở đường cho chủ nghĩa tư bản xác lập."], ans: 0 },
+      { id: 8, q: "Trong các cuộc cách mạng tư sản từ giữa thế kỉ XVI đến đầu thế kỉ XX, động lực quyết định thắng lợi của cách mạng là", opts: ["giai cấp lãnh đạo.", "kết quả cuối cùng.", "phương pháp đấu tranh.", "mục tiêu của cách mạng."], ans: 0 },
+      { id: 9, q: "Các cuộc cách mạng tư sản từ giữa thế kỉ XVI đến đầu thế kỉ XX thắng lợi có ý nghĩa quan trọng nào sau đây?", opts: ["Xóa bỏ được tình trạng áp bức trong xã hội.", "Lật đổ nền quân chủ chuyên chế tồn tại lâu đời.", "Đưa giai cấp công nhân lên nắm chính quyền.", "Giải quyết triệt để mọi yêu cầu của nông dân."], ans: 1 },
+      { id: 10, q: "Từ thắng lợi của các cuộc cách mạng tư sản thời cận đại, bài học kinh nghiệm sâu sắc nhất rút ra cho các phong trào đấu tranh sau này là", opts: ["phải xây dựng được khối đại đoàn kết và phát huy sức mạnh của quần chúng nhân dân.", "chỉ cần thay đổi ngọn cờ tôn giáo là có thể huy động được sức mạnh toàn xã hội.", "chỉ cần tập trung phát triển tiềm lực tài chính của giới quý tộc.", "giai cấp lãnh đạo không cần liên minh với bất kì tầng lớp xã hội nào khác."], ans: 0 },
+      { id: 11, q: "Các cuộc cách mạng tư sản thế kỉ XVI - XVIII có hai nhiệm vụ cơ bản là", opts: ["dân tộc và dân chủ.", "độc lập và tự do.", "dân tộc và dân sinh.", "dân chủ và dân quyền."], ans: 0 },
+      { id: 12, q: "Một trong những nhiệm vụ của các cuộc cách mạng tư sản từ giữa thế kỉ XVI đến đầu thế kỉ XX là", opts: ["đưa giai cấp công nhân lên nắm quyền.", "xóa bỏ triệt để mâu thuẫn trong xã hội.", "xác lập sự thống trị của chủ nghĩa thực dân.", "xóa bỏ chế độ phong kiến chuyên chế."], ans: 3 },
+      { id: 13, q: "Cuối thế kỉ XIX - đầu thế kỉ XX, các nước tư bản chuyển sang giai đoạn nào?", opts: ["Đế quốc chủ nghĩa.", "Tự do cạnh tranh.", "Chủ nghĩa dân tộc cực đoan.", "Chủ nghĩa tư bản hiện đại."], ans: 0 },
+      { id: 14, q: "Nội dung nào dưới đây là thách thức đối với chủ nghĩa tư bản hiện đại?", opts: ["Cuộc khủng hoảng kinh tế thường xuyên xảy ra trong xã hội.", "Mức chênh lệch giàu nghèo ngày càng lớn trong xã hội các nước tư bản.", "Xuất hiện những vấn đề về kinh tế và xã hội ngày càng nan giải.", "Những mâu thuẫn giữa giai cấp tư sản và vô sản ngày càng cao."], ans: 1 },
+      { id: 15, q: "Hiện nay, thách thức mà Chủ nghĩa tư bản hiện đại phải đối mặt và khó giải quyết là", opts: ["sự phát triển mạnh mẽ của khoa học - công nghệ.", "sự vươn lên mạnh mẽ của các nước đang phát triển.", "khủng hoảng kinh tế, tài chính mang tính toàn cầu.", "sự sáp nhập của các công ty độc quyền lũng đoạn."], ans: 2 },
+      { id: 16, q: "Trong bối cảnh chủ nghĩa tư bản hiện đại phát triển hiện nay, Việt Nam gặp phải khó khăn gì?", opts: ["Thúc đẩy nền kinh tế phát triển.", "Học hỏi được kinh nghiệm quản lí.", "Chất lượng nguồn nhân lực chưa cao.", "Nâng cao vị thế trên trường quốc tế."], ans: 2 },
+      { id: 17, q: "Sự khác biệt về bản chất giữa giai đoạn \"tự do cạnh tranh\" và \"độc quyền\" của Chủ nghĩa tư bản là gì?", opts: ["Tự do cạnh tranh diễn ra hòa bình, độc quyền diễn ra bằng chiến tranh.", "Tự do cạnh tranh dựa trên xí nghiệp quy mô nhỏ; độc quyền dựa trên sự thâu tóm kinh tế của một số ít tập đoàn khổng lồ.", "Tự do cạnh tranh sử dụng máy móc; độc quyền sử dụng lao động thủ công.", "Tự do cạnh tranh có ở châu Âu, độc quyền chỉ xuất hiện ở châu Á."], ans: 1 },
+      { id: 18, q: "Vào cuối thế kỉ XIX - đầu thế kỉ XX, sự kiện nào dưới đây đã góp phần mở rộng phạm vi của chủ nghĩa tư bản ở khu vực châu Á?", opts: ["Khởi nghĩa Thái Bình Thiên Quốc.", "Nước Cộng hòa nhân dân Trung Hoa ra đời.", "Cách mạng Tân Hợi ở Trung Quốc thành công.", "Duy Tân Mậu Tuất (1898) ở Trung Quốc thành công."], ans: 2 },
+      { id: 19, q: "Chủ nghĩa tư bản từng bước được xác lập đầu tiên ở những quốc gia nào vào nửa sau thế kỉ XVII?", opts: ["Hà Lan và Anh.", "Pháp và Đức.", "Mỹ và Nhật Bản.", "I-ta-li-a và Tây Ban Nha."], ans: 0 },
+      { id: 20, q: "Sự kiện nào đánh dấu sự mở rộng của chủ nghĩa tư bản ra ngoài phạm vi châu Âu vào cuối thế kỉ XVIII?", opts: ["Cách mạng tư sản Pháp.", "Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ.", "Cuộc Duy tân Minh Trị ở Nhật Bản.", "Cách mạng công nghiệp bùng nổ ở Anh."], ans: 1 },
+      { id: 21, q: "Nguyên nhân chính dẫn tới việc tăng cường chính sách xâm lược, mở rộng thuộc địa của chủ nghĩa thực dân từ cuối thế kỉ XIX đến đầu thế kỉ XX là", opts: ["chế độ phong kiến chuyên chế ngày càng lớn mạnh.", "chủ nghĩa tư bản vừa mới ra đời đã rơi vào khủng hoảng, suy thoái.", "vai trò ngày càng lớn của Giáo hội trong chính quyền phong kiến.", "nhu cầu ngày càng cao về nguyên liệu và nhân công."], ans: 3 },
+      { id: 22, q: "Đâu không phải là đặc điểm của chủ nghĩa tư bản độc quyền?", opts: ["Sự tập trung sản xuất và tư bản đạt tới một mức độ phát triển cao.", "Sự hợp nhất tư bản ngân hàng với tư bản công nghiệp.", "Sự mở rộng và xâm chiếm thuộc địa trên toàn thế giới.", "Sự liên minh giữa các công ti tư bản lớn với nhau."], ans: 2 },
+      { id: 23, q: "Biểu hiện nào dưới đây là một trong những tiềm năng của chủ nghĩa tư bản hiện đại?", opts: ["Nguồn nhân công hiện đại dồi dào.", "Giao lưu kinh tế quốc tế ngày càng tăng.", "Trình độ sản xuất phát triển rất cao.", "Sự ra đời các tổ chức liên kết khu vực."], ans: 2 },
+      { id: 24, q: "Sau thắng lợi của Cách mạng tháng Mười Nga (1917), nhiệm vụ hàng đầu của Chính quyền Xô viết là", opts: ["đập tan bộ máy nhà nước cũ, xây dựng nhà nước mới của những người lao động.", "huy động tối đa nhân tài, vật lực để phục vụ cho cuộc chiến đấu bảo vệ Tổ quốc.", "khôi phục kinh tế, hàn gắn vết thương chiến tranh và bảo vệ Tổ quốc.", "ban hành Hiến pháp mới và chiến đấu chống “thù trong giặc ngoài”."], ans: 0 },
+      { id: 25, q: "Nguyên nhân quan trọng dẫn đến thắng lợi của các nước Cộng hòa xã hội chủ nghĩa trên đất nước Xô viết trong cuộc chiến chống thù trong, giặc ngoài là", opts: ["sự đoàn kết, giúp đỡ nhau.", "sự ủng hộ từ bên ngoài.", "có sức mạnh về ngoại giao.", "có sự ủng hộ của Mỹ."], ans: 0 },
+      { id: 26, q: "Ai được xem là vị lãnh tụ vĩ đại của giai cấp vô sản?", opts: ["Lê-nin.", "Sta-lin.", "Pu-tin.", "Goóc-ba-chốp."], ans: 0 },
+      { id: 27, q: "Thắng lợi nào sau đây dẫn đến sự ra đời của Nhà nước xã hội chủ nghĩa đầu tiên trên thế giới?", opts: ["Cách mạng tháng Mười Nga (1917).", "Cách mạng tháng Hai (1917) ở Nga.", "Cách mạng Nga năm 1905 - 1907.", "Công xã Pa-ri năm 1871 ở Pháp."], ans: 0 },
+      { id: 28, q: "Tháng 1-1924, bản Hiến pháp đầu tiên của Liên Xô chính thức được", opts: ["thông qua.", "biên soạn.", "xoá bỏ.", "có hiệu lực."], ans: 0 },
+      { id: 29, q: "Liên bang Cộng hoà xã hội chủ nghĩa Xô viết được thành lập trong bối cảnh lịch sử nào sau đây?", opts: ["Các nước cộng hòa Xô viết phát triển không đồng đều về kinh tế.", "Mâu thuẫn giữa các dân tộc Nga với chế độ Nga hoàng gay gắt.", "Các nước cộng hòa Xô Viết có sự thống nhất về chính sách phát triển.", "Mâu thuẫn giữa nước Nga với các nước cộng hòa Xô viết gay gắt."], ans: 0 },
+      { id: 30, q: "Sự ra đời của Liên bang Cộng hoà xã hội chủ nghĩa Xô viết không có ý nghĩa quốc tế nào sau đây?", opts: ["Thể hiện sức mạnh đoàn kết, giúp đỡ nhau giữa các dân tộc Xô viết.", "Trở thành biểu tượng và chỗ dựa cho phong trào cách mạng thế giới.", "Tạo tiền đề cho sự ra đời của hệ thống xã hội chủ nghĩa trên thế giới.", "Cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở các nước thuộc địa."], ans: 0 },
+      { id: 31, q: "Liên Xô là tên gọi tắt của", opts: ["Liên bang Cộng hòa xã hội chủ nghĩa Xô viết.", "Phong trào liên kết các nước cộng hòa Xô viết.", "Liên hiệp các nước xã hội chủ nghĩa Xô viết.", "Liên minh các đảng phái chính trị ở nước Nga."], ans: 0 },
+      { id: 32, q: "Sau cuộc chiến đấu chống thù trong giặc ngoài, công cuộc xây dựng chủ nghĩa xã hội đặt ra yêu cầu gì đối với các dân tộc trên lãnh thổ nước Nga Xô viết?", opts: ["Liên minh, đoàn kết với nhau nhằm tăng cường sức mạnh.", "Một, hai dân tộc lớn liên minh với nhau giành quyền lực.", "Độc lập với nhau để phát huy sức mạnh của mỗi dân tộc.", "Liên kết với các nước bên ngoài để nhận sự giúp đỡ."], ans: 0 },
+      { id: 33, q: "Nội dung nào sau đây không phải ý nghĩa ra đời Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (1922)?", opts: ["Tạo điều kiện cho sự phát triển nhanh chóng về kinh tế, xã hội của nước Nga.", "Phù hợp với lợi ích chung của các dân tộc trên đất nước Xô viết.", "Tạo điều kiện để các nước Cộng hòa phát triển kinh tế - xã hội.", "Thể hiện tình đoàn kết và sự hợp tác, giúp đỡ lẫn nhau giữa các dân tộc."], ans: 0 },
+      { id: 34, q: "“Hỡi đồng bào bị đọa đày đau khổ, đây là cái cần thiết cho chúng ta, đây là con đường giải phóng chúng ta”. Nguyễn Ái Quốc rút ra chân lý đó dưới sự ảnh hưởng của cuộc cách mạng nào sau đây?", opts: ["Cách mạng tháng Mười Nga.", "Cách mạng Trung Hoa.", "Cách mạng tư sản Pháp.", "Cách mạng tháng Hai ở Nga."], ans: 0 },
+      { id: 35, q: "Cách mạng tháng Mười Nga có ảnh hưởng như thế nào đến con đường hoạt động cách mạng của Nguyễn Ái Quốc?", opts: ["Đi theo chủ nghĩa Mác - Lênin, chọn con đường giải phóng dân tộc là cách mạng vô sản.", "Đoàn kết cách mạng Việt Nam với phong trào vô sản quốc tế.", "Xác định nhiệm vụ cho cách mạng Việt Nam đó là dân tộc và dân chủ.", "Để lại bài học kinh nghiệm quý báu cho Nguyễn Ái Quốc về xây dựng khối liên minh công - nông."], ans: 0 },
+      { id: 36, q: "Trong Chiến tranh thế giới thứ nhất (1914 - 1918), sự kiện nào sau đây đã làm thay đổi cục diện chính trị thế giới?", opts: ["Cách mạng tháng Mười ở Nga (1917) thành công.", "Nước Nga rút ra khỏi cuộc chiến tranh thế giới.", "Chiến thắng Verdun của quân dân Pháp.", "Nước Mỹ tham chiến và đứng về phe Hiệp ước."], ans: 0 },
+      { id: 37, q: "Tình hình nước Nga sau Cách mạng tháng Mười (1917) và tình hình Việt Nam sau Cách mạng tháng Tám (1945) chứng tỏ", opts: ["giành chính quyền đã khó nhưng giữ chính quyền còn khó hơn.", "giành chính quyền là vấn đề cơ bản của mọi cuộc cách mạng.", "giành và giữ chính quyền chỉ là sự nghiệp của giai cấp vô sản.", "dân tộc và dân chủ là hai nhiệm vụ chiến lược của cách mạng."], ans: 0 },
+      { id: 38, q: "Cách mạng tháng Mười Nga có ảnh hưởng như thế nào đến con đường hoạt động cách mạng của Nguyễn Ái Quốc?", opts: ["Đi theo chủ nghĩa Mác Lênin, chọn con đường giải phóng dân tộc là cách mạng vô sản.", "Đoàn kết cách mạng Việt Nam với phong trào vô sản quốc tế.", "Xác định nhiệm vụ cho cách mạng Việt Nam đó là dân tộc và dân chủ.", "Để lại bài học kinh nghiệm quý báu cho Nguyễn Ái Quốc về việc xây dựng khối liên minh công nông."], ans: 0 },
+      { id: 39, q: "Thực tế tình hình và chính sách của nước Nga Xô Viết thực hiện trong thời gian từ 6/1918 đến 3/1921 đã chứng minh cho quy luật nào sau đây?", opts: ["Dựng nước và giữ nước.", "Độc lập gắn liền với chủ nghĩa xã hội.", "Độc lập tự do gắn liền với dân chủ.", "Mâu thuẫn và phát triển."], ans: 0 },
+      { id: 40, q: "Quốc gia nào sau đây đã giúp chủ nghĩa xã hội ở Đông Âu phát triển từ năm 1949 đến giữa những năm 70 của thế kỉ XX?", opts: ["Liên Xô.", "Trung Quốc.", "Việt Nam.", "Cu Ba."], ans: 0 },
+      { id: 41, q: "Nguyên nhân chủ quan tạo nên sự phát triển của chủ nghĩa xã hội ở Đông Âu từ năm 1949 đến giữa những năm 70 của thế kỉ XX là", opts: ["sự nỗ lực của toàn thể nhân dân.", "xóa bỏ tàn tích của chế độ phong kiến.", "tiến hành cải cách ruộng đất.", "quốc hữu hóa các nhà máy, xí nghiệp của tư bản."], ans: 0 },
+      { id: 42, q: "Từ năm 1945 đến giữa những năm 70 của thế kỉ XX, quốc gia nào sau đây thực hiện chính sách giúp đỡ các nước xã hội chủ nghĩa?", opts: ["Liên Xô.", "Bru-nây.", "Anh.", "Mỹ."], ans: 0 },
+      { id: 43, q: "Những thành tựu trong công cuộc cải cách mở cửa của Trung Quốc cho thấy sự đúng đắn của con đường xây dựng", opts: ["chủ nghĩa xã hội.", "chủ nghĩa dân tộc.", "chủ nghĩa yêu nước.", "chủ nghĩa cơ hội."], ans: 0 },
+      { id: 44, q: "Sự ra đời của quốc gia nào sau đây đã mở rộng không gian địa lý của chủ nghĩa xã hội sang khu vực châu Á?", opts: ["Trung Quốc.", "Mêhicô.", "Ấn Độ.", "Brazil."], ans: 0 },
+      { id: 45, q: "Kết quả lớn nhất của công cuộc xây dựng chủ nghĩa xã hội ở Đông Âu đạt được từ năm 1949 đến giữa những năm 70 của thế kỉ XX là", opts: ["có nền công nông nghiệp phát triển.", "có nền công thương nghiệp phát triển.", "xây dựng thành công chủ nghĩa xã hội.", "đưa đất nước trở thành các cường quốc công nghiệp."], ans: 0 },
+      { id: 46, q: "Đặc điểm chung về chủ nghĩa xã hội ở các nước Châu Á từ năm 1991 đến nay là?", opts: ["Kiên định con đường xây dựng chủ nghĩa xã hội.", "Có nền kinh tế xã hội chủ nghĩa phát triển cao.", "Thực hiện thành công việc xây dựng chủ nghĩa xã hội.", "Trở thành những nước công – nông nghiệp phát triển."], ans: 0 },
+      { id: 47, q: "Thành tựu to lớn về kinh tế, chính trị, xã hội mà Việt Nam đạt được trong công cuộc đổi mới (1986) đã khẳng định", opts: ["con đường đi lên chủ nghĩa xã hội phù hợp với thực tiễn Việt Nam.", "Việt Nam đã hoàn thành công cuộc xây dựng chủ nghĩa xã hội.", "Việt Nam hoàn thành nhiệm vụ hiện đại hóa đất nước.", "Việt Nam trở thành nước có nền kinh tế công nghiệp phát triển."], ans: 0 },
+      { id: 48, q: "Trọng tâm của công cuộc cải cách mở cửa ở Trung Quốc (12 - 1978) là", opts: ["lấy phát triển kinh tế làm trọng tâm.", "chú trọng phát triển văn hóa, giáo dục.", "lấy cải tổ chính trị làm trọng tâm.", "tập trung cải cách triệt để về kinh tế."], ans: 0 },
+      { id: 49, q: "Nguyên nhân khách quan dẫn đến sự khủng hoảng và sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu là", opts: ["sự chống phá của các thế lực thù địch.", "chưa bắt kịp sự phát triển khoa học – kĩ thuật.", "thiếu dân chủ và công bằng xã hội.", "phạm phải nhiều sai lầm khi cải tổ."], ans: 0 },
+      { id: 50, q: "Nội dung nào sau đây không phải là thành tựu to lớn về kinh tế - xã hội của Trung Quốc từ khi cải cách mở cửa (1978) đến nay?", opts: ["Trở thành một cường quốc đổi mới sáng tạo đứng đầu thế giới.", "Có những trung tâm công nghệ cao, đặc khu kinh tế hàng đầu châu Á.", "Bình quân tăng trưởng vượt xa mức trung bình của thế giới.", "Đạt được những tiến bộ vượt bậc trong lĩnh vực công nghệ mới."], ans: 0 },
+      { id: 51, q: "Từ thành công của công cuộc cải cách, mở cửa ở Trung Quốc (1978) có thể rút ra bài học kinh nghiệm nào cho Việt Nam trong công cuộc đổi mới đất nước hiện nay?", opts: ["Thực hiện mở cửa, hội nhập quốc tế, áp dụng hiệu quả khoa học - kĩ thuật.", "Kiên định thực hiện nguyên tắc thống nhất, tập trung, dân chủ, lấy dân làm gốc.", "Lấy đổi mới chính trị làm trọng tâm và kiên định sự lãnh đạo của Đảng Cộng sản.", "Lấy đổi mới kinh tế làm trọng tâm, tập trung vốn cho ngành dịch vụ du lịch."], ans: 0 },
+      { id: 52, q: "Sự sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu đầu thập niên 90 của thế kỉ XX đã để lại bài học kinh nghiệm nào cho Việt Nam trong công cuộc xây dựng chủ nghĩa xã hội hiện nay?", opts: ["Đảm bảo sự lãnh đạo thống nhất, toàn diện của Đảng Cộng sản.", "Thực hiện chính sách đối ngoại mềm dẻo để hạn chế tác động của bên ngoài.", "Thực hiện đổi mới toàn diện, đồng bộ từ chính trị đến xã hội.", "Tập trung thực hiện cải cách triệt để về kinh tế, chính trị, văn hóa."], ans: 0 },
+      { id: 53, q: "Điểm giống nhau cơ bản giữa công cuộc cải cách mở cửa ở Trung Quốc (1978) và công cuộc đổi mới ở Việt Nam (1986) là gì?", opts: ["Lấy phát triển kinh tế làm trọng tâm.", "Chỉ chú trọng phát triển văn hóa, giáo dục.", "Lấy cải tổ chính trị làm trọng tâm.", "Tập trung cải cách triệt để về kinh tế."], ans: 0 },
+      { id: 54, q: "Điểm tương đồng trong công cuộc cải cách mở cửa ở Trung Quốc (1978), công cuộc cải tổ của Liên Xô (1985-1991) và đổi mới đất nước ở Việt Nam (1986) là gì?", opts: ["Tiến hành khi đất nước lâm vào tình trạng khủng hoảng kéo dài.", "Lấy phát triển kinh tế làm trọng tâm, tiến hành cải cách mở cửa.", "Lấy cải tổ chính trị làm trọng tâm; thực hiện đa nguyên, đa đảng.", "Củng cố và nâng cao vai trò lãnh đạo của Đảng Cộng sản."], ans: 0 },
+      { id: 55, q: "Từ cuối thế kỷ XX, vị thế của Trung Quốc không ngừng được nâng cao trên trường quốc tế là do", opts: ["sự điều chỉnh chính sách đối ngoại và bình thường hóa quan hệ với nhiều nước.", "sở hữu nhiều vũ khí hạt nhân và công nghệ quốc phòng nhiều nhất trên thế giới.", "ra sức thực hiện “giấc mơ Trung Hoa”, âm mưu làm bá chủ trên toàn thế giới.", "thường xuyên gây ra nhiều cuộc chiến tranh xâm và nô dịch các nước láng giềng."], ans: 0 },
+      { id: 56, q: "Nội dung nào sau đây phản ánh đúng chính sách đối ngoại của Liên Xô từ năm 1950 đến nửa đầu những năm 70?", opts: ["Tích cực, tiến bộ.", "Hòa bình, trung lập.", "Hòa hoãn, tích cực.", "Trung lập, tích cực."], ans: 0 },
+      { id: 57, q: "Việc phân định rõ quyền của Liên bang và quyền của các nước Cộng hoà trong Hiến pháp 1924 mang lại lợi ích thực tiễn gì?", opts: ["Đảm bảo sự tập trung quyền lực tuyệt đối để đi xâm lược.", "Vừa tạo sức mạnh tổng hợp của khối thống nhất, vừa tôn trọng quyền tự chủ của từng quốc gia.", "Xóa bỏ hoàn toàn văn hóa riêng của từng nước Cộng hòa.", "Biến các nước Cộng hòa thành các tỉnh nhỏ do Nga cai trị tuyệt đối."], ans: 1 },
+      { id: 58, q: "Bài học kinh nghiệm cốt lõi nào từ quá trình giải quyết vấn đề dân tộc của Liên Xô (1922 - 1924) vẫn còn nguyên giá trị đối với các quốc gia đa dân tộc hiện nay?", opts: ["Phải sử dụng biện pháp đồng hóa văn hóa bắt buộc để tạo sự thống nhất.", "Tôn trọng quyền tự quyết, đảm bảo sự bình đẳng và tương trợ lẫn nhau giữa các dân tộc.", "Chỉ tập trung phát triển kinh tế vùng lõi, bỏ qua các vùng dân tộc thiểu số.", "Thiết lập chế độ quân quản tại các khu vực có nhiều thành phần dân tộc."], ans: 1 },
+      { id: 59, q: "Dưới góc độ khoa học lịch sử, sự sụp đổ của chế độ chủ nghĩa xã hội ở Đông Âu và Liên Xô (1989 - 1991) cần được nhận thức như thế nào cho đúng đắn?", opts: ["Chỉ là sự sụp đổ của một mô hình chủ nghĩa xã hội cụ thể với nhiều khuyết tật, trì trệ không phải là sự sụp đổ của học thuyết chủ nghĩa xã hội khoa học.", "Là minh chứng cho thấy mô hình kinh tế tập trung, quan liêu, bao cấp là hoàn hảo nhưng do thế lực bên ngoài phá hoại.", "Là sự kết thúc của xu thế tiến lên chủ nghĩa xã hội và mở ra kỷ nguyên độc tôn vĩnh viễn của chủ nghĩa tư bản.", "Là sự sụp đổ mang tính tất yếu mang ý nghĩa chấm dứt hoàn toàn lý tưởng và con người xã hội chủ nghĩa trên toàn cầu."], ans: 0 },
+      { id: 60, q: "Điểm giống nhau cốt lõi giữa công cuộc cải cách mở cửa ở Trung Quốc (1978) và công cuộc đổi mới ở Việt Nam (1986) là gì?", opts: ["Đều chuyển đổi từ nền kinh tế tập trung, bao cấp sang xây dựng phát triển kinh tế thị trường dưới sự quản lý định hướng xã hội chủ nghĩa.", "Đều tiến hành sáp nhập toàn bộ các đơn vị hành chính cấp tỉnh ngay từ khi bắt đầu.", "Đều tập trung toàn bộ nguồn lực vào việc phát triển duy nhất ngành hàng không vũ trụ.", "Đều từ bỏ các nguyên tắc chủ nghĩa xã hội để hội nhập hoàn toàn vào hệ thống tư bản."], ans: 0 }
+    ];
+
+    const tfData = [
+      {
+        id: 61,
+        passage: "“Liên Xô là nhà nước chuyên chính vô sản đầu tiên, đã tỏ ra sức mạnh phi thường. Ngay từ khi mới thành lập, Liên Xô chẳng những đập tan được bọn phản cách mạng trong nước, mà còn đánh thắng cuộc can thiệp vũ trang của 14 nước đế quốc, chưa đầy 30 năm sau lại đánh thắng hoàn toàn bọn phát xít Đức – Ý – Nhật, chẳng những bảo vệ được nhà nước Xô Viết mình mà còn góp phần to lớn giải phóng nhiều nước khác, cứu cả loài người khỏi ách nô lệ của chủ nghĩa phát xít.”",
+        items: [
+          { k: "a", t: "Liên Xô là nhà nước chuyên chính vô sản duy nhất trên thế giới.", ans: false },
+          { k: "b", t: "Vừa mới ra đời Liên Xô đã đánh thắng cuộc can thiệp vũ trang của liên quân 14 nước đế quốc.", ans: true },
+          { k: "c", t: "Liên Xô đánh thắng phát xít Nhật ở châu Á là điều kiện khách quan thuận lợi để nhân dân Việt Nam giành thắng lợi trong Cách mạng tháng Tám năm 1945.", ans: true },
+          { k: "d", t: "Cứu cả loài người thoát khỏi ách nô lệ chủ nghĩa phát xít là trách nhiệm của Liên Xô.", ans: false }
+        ]
+      },
+      {
+        id: 62,
+        passage: "Bảng thành tựu công cuộc xây dựng chủ nghĩa xã hội từ năm 1991 đến nay:\n• Việt Nam: Năm 1986 tiến hành đổi mới đất nước; thành tựu khẳng định con đường đi lên CNXH phù hợp thực tiễn Việt Nam.\n• Lào: Từ năm 1986 thực hiện đường lối đổi mới toàn diện theo định hướng XHCN.\n• Cu-ba: Từ năm 1991 thực hiện cải cách kinh tế từng bước, có chọn lọc.",
+        items: [
+          { k: "a", t: "Từ năm 1986 đến nay công cuộc đổi mới của Việt Nam, Lào, Cu-ba đạt nhiều thành tựu rực rỡ.", ans: true },
+          { k: "b", t: "Trước khi tiến hành đổi mới, Việt Nam, Lào, Cu-ba phải chịu chính sách cấm vận kéo dài của các nước phương Tây.", ans: false },
+          { k: "c", t: "Những thành tựu của công cuộc đổi mới ở Việt Nam, Lào, Cu-ba khẳng định con đường đi lên chủ nghĩa xã hội là phù hợp với thực tiễn và xu thế thời đại.", ans: true },
+          { k: "d", t: "Trên thế giới hiện nay chỉ có Việt Nam, Lào và Cu-ba theo chế độ chủ nghĩa xã hội.", ans: false }
+        ]
+      },
+      {
+        id: 63,
+        passage: "“Ở Pháp, vương quyền là đỉnh cao của lâu đài phong kiến và chuyên chế. Nhà vua luôn có quyền hành chuyên chế và vô hạn; ... quyết định mọi công việc đối nội và đối ngoại của quốc gia. Triều vua Lu-i XVI là một sự chuyên quyền cao độ.”",
+        items: [
+          { k: "a", t: "Đoạn trích trên phản ánh tiền đề về chính trị dẫn đến sự bùng nổ của Cách mạng tư sản Pháp cuối thế kỉ XVIII.", ans: true },
+          { k: "b", t: "Trước cách mạng, quyền lực của nhà vua Pháp bị giới hạn bởi Hiến pháp và các bộ luật do Quốc hội ban hành.", ans: false },
+          { k: "c", t: "Chế độ phong kiến chuyên chế được nhắc đến trong đoạn trích là rào cản lớn nhất đối với sự phát triển của nền kinh tế tư bản chủ nghĩa ở Pháp.", ans: true },
+          { k: "d", t: "Để giải quyết dứt điểm sự \"chuyên quyền cao độ\" được nêu trong đoạn trích, Cách mạng tư sản Pháp chỉ cần thực hiện tốt nhiệm vụ dân tộc.", ans: false }
+        ]
+      },
+      {
+        id: 64,
+        passage: "“Đầu thế kỉ XX, các tổ chức độc quyền ở Pháp, Mỹ, Anh chỉ chiếm khoảng 1% tổng số xí nghiệp toàn thế giới nhưng lại chiếm hơn một phần lớn tổng số máy hơi nước và động cơ điện, số lượng công nhân; tổng số sản phẩm làm ra chiếm gần một nửa so với toàn thế giới.”",
+        items: [
+          { k: "a", t: "Các tổ chức độc quyền ở Pháp, Mỹ, Anh chiếm tỉ lệ gần như tuyệt đối số sản phẩm làm ra trên toàn thế giới.", ans: false },
+          { k: "b", t: "Các tổ chức độc quyền chỉ được hình thành ở các nước Anh, Pháp, Mỹ.", ans: false },
+          { k: "c", t: "Đoạn trích là một minh chứng cho thấy các tổ chức độc quyền đã chi phối sự phát triển của toàn bộ nền kinh tế thế giới.", ans: true },
+          { k: "d", t: "Chủ nghĩa tư bản chuyển từ tự do cạnh tranh sang độc quyền gắn liền với sự ra đời và phát triển của các tổ chức độc quyền.", ans: true }
+        ]
+      },
+      {
+        id: 65,
+        passage: "Tư liệu 1 (Tuyên ngôn Độc lập Mỹ 1776): “Tất cả mọi người sinh ra có quyền bình đẳng... quyền được sống, quyền tự do và quyền mưu cầu hạnh phúc.”\nTư liệu 2 (Tuyên ngôn Nhân quyền và Dân quyền Pháp 1789): “Điều 1. Con người sinh ra đều có quyền tự do và bình đẳng... Điều 17. Quyền tư hữu là quyền bất khả xâm phạm và thiêng liêng không ai có thể bị tước bỏ.”",
+        items: [
+          { k: "a", t: "Bản Tuyên ngôn Nhân quyền và Dân quyền ra đời từ cuộc cách mạng tư sản Pháp cuối thế kỉ XVIII.", ans: true },
+          { k: "b", t: "Bản Tuyên ngôn Nhân quyền và Dân quyền của nước Pháp (1789) không đề cao quyền tư hữu cá nhân vì đó là biểu hiện cho sự phân biệt giàu – nghèo trong xã hội.", ans: false },
+          { k: "c", t: "Điểm chung của Tuyên ngôn Độc lập của nước Mỹ (1776) với Tuyên ngôn Nhân quyền và Dân quyền của nước Pháp (1789) là đề cao các quyền cơ bản của con người, công dân.", ans: true },
+          { k: "d", t: "Trong Tuyên ngôn độc lập của nước Việt Nam dân chủ cộng hòa (2/9/1945), Chủ tịch Hồ Chí Minh đã trích dẫn những câu nói nổi tiếng trong cả hai bản tuyên ngôn trên.", ans: true }
+        ]
+      },
+      {
+        id: 66,
+        passage: "“Các cuộc cách mạng tư sản đều giành thắng lợi, lật đổ chế độ phong kiến, thực dân và thiết lập chế độ tư bản chủ nghĩa. Do điều kiện lịch sử ở mỗi nước khác nhau nên thắng lợi cũng khác nhau: Anh thiết lập quân chủ lập hiến; Bắc Mĩ giành độc lập dân tộc; Pháp thiết lập chế độ cộng hòa.”",
+        items: [
+          { k: "a", t: "Mức độ thắng lợi của các cuộc cách mạng tư sản phụ thuộc vào điều kiện lịch sử của mỗi nước.", ans: true },
+          { k: "b", t: "Sau cuộc cách mạng tư sản thế kỉ XVII, nước Anh thiết lập chế độ Cộng hòa.", ans: false },
+          { k: "c", t: "Điểm chung của các cuộc cách mạng tư sản là thiết lập chế độ tư bản chủ nghĩa, mở đường cho kinh tế hàng hóa phát triển.", ans: true },
+          { k: "d", t: "Cách mạng tư sản Anh, Pháp, Mĩ thế kỉ XVII – XVIII đều lật đổ chế độ phong kiến, thiết lập chế độ quân chủ lập hiến.", ans: false }
+        ]
+      },
+      {
+        id: 67,
+        passage: "“Đại hội lần thứ nhất các Xô viết toàn Liên bang họp ở Mát-xcơ-va (12-1922) đã nhất trí thông qua bản tuyên bố thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô Viết dựa trên cơ sở sự tự nguyện của các nước cộng hòa Xô viết. Năm 1924, bản Hiến pháp đầu tiên của Liên Xô được thông qua.”",
+        items: [
+          { k: "a", t: "Liên bang Cộng hòa xã hội chủ nghĩa Xô Viết được thành lập tại Đại hội lần thứ nhất các Xô viết toàn Liên bang (12-1922).", ans: true },
+          { k: "b", t: "Sự ra đời của Liên Xô bắt nguồn từ nguyên tắc tự quyết và chính sách cưỡng chế của nước Nga.", ans: false },
+          { k: "c", t: "Năm 1924, bản Hiến pháp đầu tiên và duy nhất của Liên Xô đã được thông qua.", ans: false },
+          { k: "d", t: "Năm 1924 đánh dấu quá trình thành lập nhà nước Liên bang Cộng hòa xã hội chủ nghĩa Xô Viết được hoàn thành.", ans: true }
+        ]
+      },
+      {
+        id: 68,
+        passage: "“Vào một đêm lạnh giá cuối năm 1991, Liên bang Cộng hòa Xã hội chủ nghĩa Xô viết (Liên Xô) chấm dứt sự tồn tại. Các thế lực tư bản và phản động hý hửng vội vàng có thể kết liễu chủ nghĩa xã hội... Sự thật thì hoàn toàn khác hẳn!”",
+        items: [
+          { k: "a", t: "Cuối năm 1991, Liên bang Cộng hòa Xã hội chủ nghĩa Xô viết (Liên Xô) tan rã.", ans: true },
+          { k: "b", t: "Sự tan rã của chủ nghĩa xã hội ở Liên Xô là sự sụp đổ của một lí tưởng xã hội chủ nghĩa.", ans: false },
+          { k: "c", t: "Chủ nghĩa tư bản hiện nay trở thành một cực duy nhất trong quan hệ quốc tế.", ans: false },
+          { k: "d", t: "Những thành tựu trong công cuộc đổi mới, cải cách hiện nay của các nước ở châu Á, khu vực Mỹ La-tinh chứng minh chủ nghĩa xã hội có sức sống, triển vọng thực sự trên thế giới.", ans: true }
+        ]
+      },
+      {
+        id: 69,
+        passage: "“Chủ nghĩa tư bản không có khả năng giải quyết triệt để các mâu thuẫn xã hội. Sự chênh lệch giàu nghèo làm sâu sắc thêm tình trạng bất bình đẳng. Phong trào 99 chống lại 1 ở Mỹ (2011) cho thấy 1% dân số giàu có sở hữu tài sản ngang bằng 99% dân số còn lại.”",
+        items: [
+          { k: "a", t: "Các nước tư bản hiện đại đã ứng dụng thành công thành tựu của cách mạng công nghiệp lần thứ tư để giải quyết triệt để tình trạng chênh lệch giàu nghèo.", ans: false },
+          { k: "b", t: "Bản chất của chủ nghĩa tư bản hiện đại là sự kết hợp giữa sức mạnh kinh tế của độc quyền tư nhân với sức mạnh chính trị của nhà nước tư sản.", ans: true },
+          { k: "c", t: "Khẩu hiệu \"99 chống lại 1\" lột tả sự thật về tình trạng bất công và mâu thuẫn giai cấp sâu sắc ngay trong lòng trung tâm tư bản chủ nghĩa.", ans: true },
+          { k: "d", t: "Khủng hoảng kinh tế, tài chính mang tính toàn cầu là những thách thức mà chủ nghĩa tư bản hiện đại rất dễ dàng khắc phục nhờ tiềm năng khoa học - công nghệ.", ans: false }
+        ]
+      },
+      {
+        id: 70,
+        passage: "“Ngày 1-1-1959, cách mạng Cu-ba thành công, nhân dân dưới sự lãnh đạo của Phi-đen Ca-xtơ-rô đã lật đổ chế độ độc tài Ba-ti-xta, thiết lập Nhà nước công nông đầu tiên ở Tây bán cầu, đưa “hòn đảo tự do” tiến lên chủ nghĩa xã hội.”",
+        items: [
+          { k: "a", t: "Sau khi lật đổ chế độ độc tài thân Mỹ Ba-ti-xta, cách mạng Cu-ba thành công, nước Cộng hòa Cu-ba ra đời.", ans: true },
+          { k: "b", t: "Sự ra đời và tồn tại của Nhà nước Cu-ba xã hội chủ nghĩa đã tạo tiền đề cho các nước trong khu vực Mỹ La-tinh đi lên xây dựng chủ nghĩa xã hội.", ans: false },
+          { k: "c", t: "Cu-ba trở thành lá cờ đầu trong phong trào giải phóng dân tộc ở Mỹ La-tinh sau chiến tranh thế giới thứ hai.", ans: true },
+          { k: "d", t: "Chính sách nhượng bộ của chế độ độc tài thân Mỹ đã tạo điều kiện cho sự ra đời của nước Cộng hòa Cu-ba.", ans: false }
+        ]
+      }
+    ];
+
+    const state = {
+      mode: 'all',
+      mcqAns: {},      // id -> selected index
+      tfPick: {},      // id -> { a: bool, b: bool, c: bool, d: bool }
+      tfChecked: {},   // id -> bool
+      orderMcq: mcqData.map(q => q.id),
+      orderTf: tfData.map(q => q.id),
+      limit: 'all',
+      shuffleOpts: true,
+      optMaps: {} // mcq id -> shuffled index array
+    };
+
+    function getMcq(id) { return mcqData.find(q => q.id === id); }
+    function getTf(id) { return tfData.find(q => q.id === id); }
+
+    function setMode(m) {
+      state.mode = m;
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + m).classList.add('active');
+      shuffleCurrent();
+    }
+
+    function pickMcq(id, idx) {
+      if (state.mcqAns[id] !== undefined) return;
+      state.mcqAns[id] = idx;
+      render();
+    }
+
+    function pickTf(id, key, val) {
+      if (!state.tfPick[id]) state.tfPick[id] = {};
+      state.tfPick[id][key] = val;
+      render();
+    }
+
+    function checkTf(id) {
+      state.tfChecked[id] = true;
+      render();
+    }
+
+    function clearTf(id) {
+      delete state.tfPick[id];
+      delete state.tfChecked[id];
+      render();
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildOptMaps() {
+      state.optMaps = {};
+      mcqData.forEach(q => {
+        const indices = [0, 1, 2, 3];
+        state.optMaps[q.id] = state.shuffleOpts ? shuffleArray(indices) : indices;
+      });
+    }
+
+    function setLimit(val) {
+      state.limit = val;
+      shuffleCurrent();
+    }
+
+    function shuffleCurrent() {
+      state.orderMcq = shuffleArray(mcqData.map(q => q.id));
+      state.orderTf = shuffleArray(tfData.map(q => q.id));
+      buildOptMaps();
+      state.mcqAns = {};
+      state.tfPick = {};
+      state.tfChecked = {};
+      render();
+    }
+
+    function resetAll() {
+      state.mcqAns = {};
+      state.tfPick = {};
+      state.tfChecked = {};
+      render();
+    }
+
+    function calcStats() {
+      let score = 0;
+      let done = 0;
+      mcqData.forEach(q => {
+        if (state.mcqAns[q.id] !== undefined) {
+          done++;
+          if (state.mcqAns[q.id] === q.ans) score++;
+        }
+      });
+      tfData.forEach(q => {
+        if (state.tfChecked[q.id]) {
+          done++;
+          const picks = state.tfPick[q.id] || {};
+          const allOk = q.items.every(it => picks[it.k] === it.ans);
+          if (allOk) score++;
+        }
+      });
+      document.getElementById('score-text').textContent = score;
+      document.getElementById('done-text').textContent = done;
+    }
+
+    function render() {
+      calcStats();
+      const box = document.getElementById('quiz-container');
+      box.innerHTML = '';
+
+      let showMcq = [];
+      let showTf = [];
+      if (state.mode === 'all') {
+        showMcq = state.orderMcq;
+        showTf = state.orderTf;
+      } else if (state.mode === 'mcq') {
+        showMcq = state.orderMcq;
+      } else if (state.mode === 'tf') {
+        showTf = state.orderTf;
+      } else if (state.mode === 'wrong') {
+        showMcq = state.orderMcq.filter(id => state.mcqAns[id] !== undefined && state.mcqAns[id] !== getMcq(id).ans);
+        showTf = state.orderTf.filter(id => {
+          if (!state.tfChecked[id]) return false;
+          const picks = state.tfPick[id] || {};
+          return getTf(id).items.some(it => picks[it.k] !== it.ans);
+        });
+      }
+
+      if (state.mode !== 'wrong' && state.limit !== 'all') {
+        const n = parseInt(state.limit, 10);
+        if (state.mode === 'all') {
+          const combined = [
+            ...showMcq.map(id => ({ type: 'mcq', id })),
+            ...showTf.map(id => ({ type: 'tf', id }))
+          ];
+          const pickedComb = shuffleArray(combined).slice(0, n);
+          showMcq = pickedComb.filter(x => x.type === 'mcq').map(x => x.id);
+          showTf = pickedComb.filter(x => x.type === 'tf').map(x => x.id);
+        } else if (state.mode === 'mcq') {
+          showMcq = showMcq.slice(0, n);
+        } else if (state.mode === 'tf') {
+          showTf = showTf.slice(0, n);
+        }
+      }
+
+      document.getElementById('total-text').textContent = showMcq.length + showTf.length;
+
+      if (showMcq.length === 0 && showTf.length === 0) {
+        box.innerHTML = '<div class="card"><p style="margin:0;color:#64748b;">Chưa có câu nào trong mục này.</p></div>';
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      showMcq.forEach(id => {
+        const q = getMcq(id);
+        const picked = state.mcqAns[id];
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<span class="badge">Phần I — Trắc nghiệm</span><p class="q-title">${q.q}</p>`;
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'options';
+        const map = state.optMaps[id] || [0, 1, 2, 3];
+        map.forEach((origIdx, dispIdx) => {
+          const txt = q.opts[origIdx];
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          if (picked !== undefined) {
+            if (origIdx === q.ans) btn.classList.add('correct');
+            else if (origIdx === picked && picked !== q.ans) btn.classList.add('wrong');
+          }
+          btn.innerHTML = `<strong>${letters[dispIdx]}.</strong><span>${txt}</span>`;
+          btn.onclick = () => pickMcq(id, origIdx);
+          optsDiv.appendChild(btn);
+        });
+        card.appendChild(optsDiv);
+        if (picked !== undefined) {
+          const note = document.createElement('div');
+          note.className = 'note ' + (picked === q.ans ? 'ok' : 'err');
+          note.textContent = picked === q.ans ? 'Chính xác!' : `Chưa đúng — Đáp án đúng là ${letters[q.ans]}.`;
+          card.appendChild(note);
+        }
+        box.appendChild(card);
+      });
+
+      showTf.forEach(id => {
+        const q = getTf(id);
+        const picks = state.tfPick[id] || {};
+        const checked = !!state.tfChecked[id];
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<span class="badge tf">Phần II — Đúng / Sai (chọn riêng từng ý a, b, c, d)</span><p class="q-title">Đọc đoạn tư liệu và chọn Đúng hoặc Sai cho từng ý:</p><div class="passage">${q.passage}</div>`;
+
+        let rightCount = 0;
+        q.items.forEach(it => {
+          const row = document.createElement('div');
+          row.className = 'tf-row';
+          const userVal = picks[it.k];
+          if (checked) {
+            if (userVal === it.ans) {
+              row.classList.add('correct');
+              rightCount++;
+            } else {
+              row.classList.add('wrong');
+            }
+          }
+          row.innerHTML = `
+            <div class="tf-text"><strong>${it.k})</strong> ${it.t}</div>
+            <div class="tf-actions">
+              <button class="tf-btn ${userVal === true ? 'picked-true' : ''}" onclick="pickTf(${id}, '${it.k}', true)">Đúng</button>
+              <button class="tf-btn ${userVal === false ? 'picked-false' : ''}" onclick="pickTf(${id}, '${it.k}', false)">Sai</button>
+            </div>
+          `;
+          card.appendChild(row);
+        });
+
+        const bar = document.createElement('div');
+        bar.className = 'actions-bar';
+        const btnCheck = document.createElement('button');
+        btnCheck.className = 'primary';
+        btnCheck.textContent = checked ? 'Đã chấm điểm' : 'Chấm câu này';
+        btnCheck.onclick = () => checkTf(id);
+        const btnReset = document.createElement('button');
+        btnReset.textContent = 'Chọn lại';
+        btnReset.onclick = () => clearTf(id);
+        bar.appendChild(btnCheck);
+        bar.appendChild(btnReset);
+        card.appendChild(bar);
+
+        if (checked) {
+          const detail = q.items.map(it => `${it.k}: ${it.ans ? 'Đúng' : 'Sai'}`).join(' | ');
+          const note = document.createElement('div');
+          note.className = 'note ' + (rightCount === 4 ? 'ok' : 'err');
+          note.textContent = `Đúng ${rightCount}/4 ý — Đáp án: ${detail}`;
+          card.appendChild(note);
+        }
+
+        box.appendChild(card);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
